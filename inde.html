@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn to code with a patient AI tutor, hands-on practice, and hints that help you think."
+    />
+    <title>Loop — Learn to code by doing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#dashboard" aria-label="Loop home" data-navigate="dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M12.1 8.2 4.5 16l7.6 7.8M19.9 8.2l7.6 7.8-7.6 7.8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="m18.1 6-4.2 20" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span>loop<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="sidebar-label">LEARN</div>
+        <nav class="main-nav">
+          <a class="nav-link" href="#dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link active" href="#practice" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+            <span>Practice</span>
+            <span class="nav-dot"></span>
+          </a>
+          <a class="nav-link" href="#courses">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8"/></svg>
+            <span>My courses</span>
+          </a>
+          <a class="nav-link" href="#progress">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19V3"/></svg>
+            <span>My progress</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-label course-label">YOUR LEARNING PATH</div>
+        <div class="learning-path">
+          <button class="path-course" type="button" data-course="python" aria-label="Open Python basics course">
+            <span class="path-icon python-icon">Py</span>
+            <span class="path-copy"><strong>Python basics</strong><small id="course-progress">7 of 12 lessons</small></span>
+            <span class="path-chevron">›</span>
+          </button>
+          <div class="path-progress"><span></span></div>
+          <button class="path-course" type="button" data-course="javascript" aria-label="Open JavaScript course">
+            <span class="path-icon js-icon">JS</span>
+            <span class="path-copy"><strong>JavaScript</strong><small id="sidebar-javascript-progress">Start learning</small></span>
+            <span class="path-chevron">›</span>
+          </button>
+          <button class="path-course" type="button" data-course="web" aria-label="Open Web development course">
+            <span class="path-icon web-icon">‹/›</span>
+            <span class="path-copy"><strong>Web development</strong><small id="sidebar-web-progress">Start learning</small></span>
+            <span class="path-chevron">›</span>
+          </button>
+        </div>
+
+        <div class="sidebar-spacer"></div>
+        <button class="streak-card" id="streak-button" type="button" aria-label="View weekly learning activity">
+          <span class="streak-top"><span class="streak-flame">✳</span><span class="streak-count">5 day streak</span><span class="streak-spark">↗</span></span>
+          <span class="streak-description">You're building a great habit. Keep it going!</span>
+          <span class="streak-days" aria-label="Weekly activity">
+            <span class="done" data-weekday="0">M</span><span class="done" data-weekday="1">T</span><span class="done" data-weekday="2">W</span><span class="done" data-weekday="3">T</span><span class="today" data-weekday="4">F</span><span data-weekday="5">S</span><span data-weekday="6">S</span>
+          </span>
+        </button>
+        <button class="profile-button" type="button" aria-label="Account settings">
+          <span class="avatar">S</span>
+          <span class="profile-copy"><strong>Sam Taylor</strong><small>Free plan</small></span>
+          <span class="profile-more">···</span>
+        </button>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs"><a class="breadcrumb-link" id="breadcrumb-course" href="#courses" data-navigate="courses">Python basics</a><span class="crumb-slash">/</span><strong id="breadcrumb-lesson">Lists &amp; loops</strong></div>
+          <div class="topbar-actions">
+            <button class="icon-button mobile-menu" type="button" aria-label="Open menu" aria-expanded="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <label class="sr-only" for="language-select">Choose language</label>
+            <select class="language-select" id="language-select" aria-label="Choose language">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="te">తెలుగు</option>
+            </select>
+            <button class="help-button" type="button" id="help-button"><span class="help-icon">?</span> Help</button>
+            <button class="upgrade-button" type="button"><span>✦</span> Upgrade plan</button>
+            <button class="top-avatar" type="button" aria-label="Sam Taylor account">S</button>
+          </div>
+        </header>
+
+        <section class="page-view overview-page" id="dashboard" aria-labelledby="dashboard-title" hidden>
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">YOUR LEARNING PATH</div>
+              <h1 id="dashboard-title">Welcome back, Sam.</h1>
+              <p id="dashboard-current">Continue your Python practice from your last lesson.</p>
+            </div>
+            <button class="primary-action" type="button" data-navigate="practice">Continue lesson</button>
+          </div>
+          <div class="overview-grid">
+            <article class="overview-card">
+              <div class="overview-card-top"><span>YOUR PROGRESS</span><strong><span id="dashboard-progress-count"></span> <small id="dashboard-progress-total"></small></strong></div>
+              <div class="view-progress-track"><span id="dashboard-progress-bar"></span></div>
+              <p>Lessons completed</p>
+              <button class="secondary-action" type="button" data-navigate="progress">View progress</button>
+            </article>
+            <article class="overview-card">
+              <div class="overview-card-top"><span id="dashboard-course-name">Python basics</span><strong id="dashboard-available-count"></strong></div>
+              <p>Your practice lessons update as you complete each challenge.</p>
+              <button class="secondary-action" type="button" data-navigate="courses">Explore courses</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-view courses-page" id="courses" aria-labelledby="courses-title" hidden>
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">YOUR LEARNING PATH</div>
+              <h1 id="courses-title">My courses</h1>
+              <p>Choose a course or jump to a lesson.</p>
+            </div>
+          </div>
+          <div class="course-grid">
+            <article class="course-card">
+              <div class="course-card-heading">
+                <span class="path-icon python-icon">Py</span>
+                <div><h2>Python basics</h2><p id="courses-progress-count"></p></div>
+              </div>
+              <div class="course-lesson-list" id="course-lesson-list"></div>
+              <button class="secondary-action course-continue" type="button" data-course="python">Continue Python</button>
+            </article>
+            <article class="course-card" id="course-javascript">
+              <div class="course-card-heading">
+                <span class="path-icon js-icon">JS</span>
+                <div><h2>JavaScript</h2><p id="javascript-progress-count"></p></div>
+              </div>
+              <div class="course-lesson-list" id="javascript-lesson-list"></div>
+              <button class="secondary-action course-continue" type="button" data-course="javascript">Start course</button>
+            </article>
+            <article class="course-card" id="course-web-development">
+              <div class="course-card-heading">
+                <span class="path-icon web-icon">&lt;/&gt;</span>
+                <div><h2>Web development</h2><p id="web-progress-count"></p></div>
+              </div>
+              <div class="course-lesson-list" id="web-lesson-list"></div>
+              <button class="secondary-action course-continue" type="button" data-course="web">Start course</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="page-view progress-page" id="progress" aria-labelledby="progress-title" hidden>
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">YOUR PROGRESS</div>
+              <h1 id="progress-title">My progress</h1>
+              <p>Your completed lessons are saved in this browser.</p>
+            </div>
+            <button class="primary-action" type="button" data-navigate="practice">Continue learning</button>
+          </div>
+          <div class="overview-grid progress-summary-grid">
+            <article class="overview-card">
+              <div class="overview-card-top"><span>Lessons completed</span><strong><span id="progress-summary-count"></span> <small id="progress-summary-total"></small></strong></div>
+              <div class="view-progress-track"><span id="progress-summary-bar"></span></div>
+            </article>
+            <article class="overview-card">
+              <div class="overview-card-top"><span>Available practice lessons</span><strong id="progress-practice-count"></strong></div>
+              <p>Your practice lessons update as you complete each challenge.</p>
+            </article>
+          </div>
+          <article class="progress-list-card">
+            <div class="overview-card-top"><span id="progress-course-title">Python basics</span><button class="secondary-action" type="button" data-navigate="courses">My courses</button></div>
+            <div class="progress-lesson-list" id="progress-lesson-list"></div>
+          </article>
+        </section>
+
+        <section class="page-view practice-page" id="practice" aria-label="Practice">
+        <section class="lesson-heading">
+          <div class="lesson-title-wrap">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> <span id="lesson-number">LESSON 08</span> <span class="eyebrow-divider">·</span> <span id="lesson-duration">12 MIN</span></div>
+            <h1 id="lesson-title">Loops that make sense</h1>
+            <p id="lesson-subtitle">Let’s teach your code to do the heavy lifting.</p>
+          </div>
+          <div class="lesson-progress-wrap">
+            <div class="lesson-progress-meta"><span>YOUR PROGRESS</span><strong><span id="progress-count">7</span> <small id="active-course-total">/ 12 lessons</small></strong></div>
+            <div class="lesson-progress"><span></span></div>
+          </div>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="lesson-column" aria-label="Lesson and code editor">
+            <article class="challenge-card">
+              <div class="challenge-top">
+                <div class="challenge-type"><span class="challenge-icon">✳</span> QUICK CHALLENGE</div>
+                <span class="difficulty"><span></span> Beginner</span>
+              </div>
+              <h2 id="challenge-title">Find the total</h2>
+              <p class="challenge-description" id="challenge-description">You have a list of prices. Use a <code>for</code> loop to add them all up and return the total.</p>
+              <div class="example-box">
+                <span class="example-label">EXAMPLE</span>
+                <div class="example-row"><code id="example-input">prices = [4, 7, 2]</code><span>→</span><code id="example-output">13</code></div>
+              </div>
+              <div class="challenge-hint"><span class="hint-bulb">✧</span><span id="challenge-hint">Think about what value you need to keep track of as you loop.</span></div>
+            </article>
+
+            <section class="editor-card" aria-label="Code editor">
+              <div class="editor-toolbar">
+                <div class="editor-file"><span class="file-python" id="editor-file-icon">Py</span> <span id="editor-filename">solution.py</span> <span class="unsaved-dot" aria-label="Unsaved changes"></span></div>
+                <div class="editor-tools">
+                  <span class="editor-language">Python 3</span>
+                  <button class="reset-button" type="button" id="reset-button" aria-label="Reset code" title="Reset code">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.3 6M3 4v7h7"/></svg>
+                  </button>
+                  <button class="editor-more" type="button" aria-label="More editor options">···</button>
+                </div>
+              </div>
+              <div class="code-area">
+                <div class="line-numbers" aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6<br>7</div>
+                <textarea id="code-input" spellcheck="false" aria-label="Python code editor" autocapitalize="off" autocomplete="off">def sum_prices(prices):
+    total = 0
+
+    for price in prices:
+        # Add each price to the total
+        pass
+
+    return total</textarea>
+              </div>
+              <div class="editor-footer">
+                <span class="editor-status"><span class="status-dot"></span><span id="editor-status">Ready to run</span></span>
+                <button class="run-button" id="run-button" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg> Run code
+                </button>
+              </div>
+              <div class="output-panel" id="output-panel" aria-live="polite">
+                <div class="output-heading"><span>OUTPUT</span><span id="output-state">Waiting for your code…</span></div>
+                <p id="output-message">Run your solution to see what happens.</p>
+              </div>
+            </section>
+
+            <div class="lesson-footer">
+              <button class="text-button" type="button" id="skip-button">Skip for now <span>→</span></button>
+              <div class="lesson-navigation"><button class="previous-button" type="button" aria-label="Previous lesson">←</button><button class="next-button" type="button" id="next-button">Next lesson <span>→</span></button></div>
+            </div>
+          </section>
+
+          <aside class="tutor-card" aria-label="AI tutor">
+            <div class="tutor-header">
+              <div class="tutor-avatar">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M20 5.5 22.8 15l9.7-2.8-6.1 8 6.1 8-9.7-2.8-2.8 9.5-2.8-9.5-9.7 2.8 6.1-8-6.1-8 9.7 2.8L20 5.5Z" fill="currentColor"/></svg>
+              </div>
+              <div class="tutor-title"><strong>Your AI tutor</strong><span><i></i> Here to help</span></div>
+              <button class="tutor-menu" type="button" aria-label="Tutor options">···</button>
+            </div>
+            <div class="tutor-conversation" id="conversation">
+              <div class="message-time">TODAY, 10:42 AM</div>
+              <div class="tutor-message">
+                <div class="mini-tutor-avatar">✳</div>
+                <div class="message-content">
+                  <p id="tutor-greeting">Hey Sam! 👋 Ready to make loops click?</p>
+                  <p id="tutor-prompt">We’re adding up a list of prices today. What do you think we should start our total at?</p>
+                </div>
+              </div>
+              <div class="student-message" id="starter-reply">I think it should start at 0?</div>
+              <div class="tutor-message response-message">
+                <div class="mini-tutor-avatar">✳</div>
+                <div class="message-content">
+                  <p id="tutor-response">Exactly! Starting at 0 gives us a clean slate. Then each price can add to it as we go.</p>
+                  <div class="inline-tip"><span>✧</span><span id="tutor-tip">Try replacing pass with total += price inside the loop.</span></div>
+                </div>
+              </div>
+              <div class="typing-indicator" id="typing-indicator" aria-label="Tutor is typing"><span></span><span></span><span></span></div>
+            </div>
+            <div class="tutor-shortcuts">
+              <button class="shortcut-chip" type="button" data-intent="hint" data-prompt="Can I get a hint?"><span>✧</span> Give me a hint</button>
+              <button class="shortcut-chip" type="button" data-intent="explain" data-prompt="Can you explain how the loop works?"><span>↗</span> Explain this</button>
+            </div>
+            <form class="chat-form" id="chat-form">
+              <label class="sr-only" for="chat-input">Ask your tutor a question</label>
+              <input id="chat-input" type="text" placeholder="Ask me anything..." autocomplete="off" />
+              <button class="send-button" type="submit" aria-label="Send message">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 3-7.5 18-3.8-7.7L2 9.5 21 3Zm0 0-11.3 10.3"/></svg>
+              </button>
+            </form>
+            <div class="tutor-footnote"><span>✦</span> Your tutor helps you learn, not just get answers.</div>
+          </aside>
+        </div>
+        </section>
+      </main>
+    </div>
+    <dialog class="app-dialog" id="app-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-header">
+        <h2 id="dialog-title"></h2>
+        <button class="dialog-close" id="dialog-close" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <div class="dialog-content" id="dialog-content"></div>
+      <div class="dialog-actions" id="dialog-actions"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
